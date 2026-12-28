@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.15in}
+\setlength{\oddsidemargin}{.175in}
+\setlength{\textheight}{8.95in}
+\setlength{\topmargin}{-.6in}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rr}{\mathrm{RR}}
+\newcommand{\EF}{\mathrm{EF1}}
+\title{Polynomial-Time EF1 Allocation with RAT-Degree {\normalsize $n-1$}:\\
+\large Verifying a Proposal Instead of Optimizing}
+\author{Yuanhongde Wang}
+\date{Independent preprint}
+\begin{document}
+\let\LARGE\large
+\let\Large\large
+\maketitle
+
+\begin{abstract}
+For indivisible goods with nonnegative additive reports, we construct
+a deterministic polynomial-time allocation rule that is envy-free up to
+one good and has risk-avoiding truthfulness degree exactly $n-1$.
+The rule can read a proposed allocation from a single reported value.
+It checks the proposal for fairness and otherwise uses round robin.
+The key quantifier is that to refute safety we may choose the unknown
+report after fixing both the truth and the deviation. We show how to
+construct a proposal for that pair by transferring one good and
+repairing the resulting allocation. Our proof uses
+unbounded values; the construction is not scale invariant.
+\end{abstract}
+
+\section{Question and model}
+
+Hartman, Segal-Halevi and Tao~\cite{HST} ask in Open Question 5.1
+(p.~10 of the extended version) whether polynomial time is compatible
+with EF1 and RAT-degree $n-1$ for goods. Their volatile priority
+construction selects a utility maximizer subject to fairness and
+a no-envy condition; see their Section~5.5, Theorem~5.15 and
+Remark~5.16. We retain their use of a large report as a signal, but
+replace the optimization by checking one candidate. We give an
+affirmative answer without restricting preferences to strict rankings.
+
+Let $N=\{0,\ldots,n-1\}$ and $G=\{0,\ldots,m-1\}$.
+A report $r_a\in\mathbb R_{\ge0}^m$ values a bundle $S$ at
+$r_a(S)=\sum_{t\in S} r_{at}$. The true type belongs to the same
+domain. An allocation $A$ partitions $G$ into labeled bundles, possibly
+empty. A partial allocation may leave goods unassigned. Write
+\[
+ d_a(S)=r_a(S)-\max(\{r_{at}:t\in S\}\cup\{0\}).
+\]
+The EF1 test for row $a$ is $r_a(A_a)\ge d_a(A_k)$ for every $k$.
+Thus at most one good may be deleted from the compared bundle.
+The self comparison always holds. Fairness is with respect to reports.
+
+Fix agent $i$, true type $x$, alternative $y$, and the reports of a
+subset $K\subseteq N\setminus\{i\}$. Evaluate both outcomes with $x$.
+The deviation is safe if it never decreases utility over completions
+of the remaining reports, and profitable if some completion gives a
+strict increase. The RAT-degree is the smallest $|K|$ admitting both
+properties for some such choices, or $n$ if none do
+\cite[Definitions 3.1, 3.2 and 3.4]{HST}.
+
+\begin{theorem}\label{thm}
+For every $n\ge2$ and $m\ge1$ there is a deterministic complete EF1
+rule of RAT-degree exactly $n-1$. It runs in polynomial bit time for
+rational reports given by binary numerators and denominators. The same rule is defined on all nonnegative
+real reports and uses polynomially many exact arithmetic operations
+and comparisons with floor. For each $x\ne0$ and $y\ne x$, with any
+one other report still free, a strict loss from reporting $y$ can be
+witnessed by a report supported on a single good.
+\end{theorem}
+
+The two computational models are distinguished because unrestricted
+reals need not have finite descriptions. The degree statement holds
+separately on the real and rational domains. We impose neither
+normalization nor a cap, as in the setting of
+\cite[Proposition 5.13 and Remark 5.14]{HST}. For $n=1$ or $m=0$
+no profitable deviation is possible under complete allocation.
+The result is about existence, not a recommendation to use numerical
+codes in practice. In particular, it does not determine the degree
+of a rule limited to changing the round-robin order.
+
+\section{The rule}
+
+In round robin, denoted by $\rr$, repeat a fixed agent order, one
+favorite remaining good per turn, breaking ties by smallest good
+index, until none remain. An earlier agent weakly prefers her bundle
+to that of any later agent: pair each later pick with the earlier
+pick in the same round. A later agent can similarly cover all but the
+first pick of an earlier agent by using her own picks from the
+preceding rounds. This proves EF1, including incomplete last rounds.
+In particular no one envies the last agent. Write $\rr(j,i)$ for
+the order with $j$ first, $i$ last and the rest in increasing order.
+
+Let $w=\max_{a,t}r_{at}$. Unless there is a unique maximizing entry
+and its row $j$ has exactly one positive entry, return ordinary
+increasing-order $\rr$. Otherwise set
+\[
+ R=2nm n^m,\qquad z=\lfloor w\rfloor,\quad
+ \theta=w-z,\quad c=z-R\lfloor z/R\rfloor.
+\]
+Decode the unique mixed-radix expansion
+\begin{equation}\label{code}
+ c=b+2\big(i+n(\ell+m D)\big),\qquad
+ D=\sum_{t=0}^{m-1} a_t n^t ,
+\end{equation}
+where $b\in\{0,1\}$, $i,a_t\in N$ and $\ell\in G$.
+If $i=j$, return increasing-order $\rr$. Otherwise the digits propose
+the allocation $A$ giving good $t$ to $a_t$. Put $h(s)=s/(1+s)$.
+
+\begin{quote}
+If $b=0$, test whether $h(r_{i\ell})<\theta$; if $b=1$, test
+whether $h(r_{i\ell})>\theta$. Return $A$ if it passes both this
+threshold test and every EF1 row test. Otherwise return $\rr(j,i)$.
+\end{quote}
+
+Thus the mechanism takes only ordinary value reports; no extra
+message, private identifier or oracle is required. Either output
+passes EF1. The large radix $R$ takes only
+$O(m\log n+\log(nm))$ bits. Division with remainder extracts
+each digit, and the row tests take polynomially many sums, comparisons
+and maxima. For rational inputs one can clear denominators within
+each row for these tests, with product denominator of bit length at
+most the sum of input denominator lengths. The signal and threshold
+use the original, unscaled values. Rational floors and comparisons
+also take polynomial bit time. On reals the stated floor operation
+implements quotient extraction. In neither model are the $n^m$
+proposals enumerated.
+
+\section{Constructing a proposal}
+
+We detail the fairness argument to separate what the rule needs to
+\emph{verify} from what the proof needs to \emph{find}. The following
+is a constructive form of the repair principle of
+\cite[Lemmas E.6 and E.7]{HST}. Allowing an agent to select her own
+trimmed bundle simplifies the descent argument.
+
+\begin{lemma}\label{repair}
+Suppose a partial allocation passes all row tests except possibly
+row $i$. One can find a complete EF1 allocation without decreasing
+$i$'s utility, in polynomial time.
+\end{lemma}
+
+\begin{proof}
+While row $i$ fails, each agent $a$ points to an index $p(a)$ of a
+nonempty bundle maximizing $d_a(A_k)$, including her own bundle
+among the choices if nonempty. There is a nonempty bundle since
+some test fails, and excluding empty bundles cannot lower the
+maximum. Take a directed cycle, possibly a loop. Simultaneously
+give each cycle member $a$ the old bundle $A_{p(a)}$ minus a
+good of highest value to $a$ in that bundle. Set the removed goods
+aside. Other agents keep their bundles. Ties anywhere in this
+construction can be resolved by index.
+
+The cycle permutes its old bundles before deletion, so disjointness
+is preserved. Every resulting bundle is contained in an old one.
+The function $d_a$ is monotone under inclusion: adding a good
+increases the sum by at least the increase of the maximum.
+A mover now has value $\max_k d_a(A_k)$ computed on the old
+bundles, enough to pass her entire new row. A nonmover who passed
+before still passes. If $i$ moves, this maximum strictly exceeds
+her old value; otherwise she loses nothing. Other movers need not
+preserve their utilities. At least one good is set aside per step,
+even on a loop, so within $m$ steps all tests pass.
+
+Complete the partial allocation by the envy-graph procedure
+of Lipton et al.~\cite{L}, as in \cite[Lemma E.6]{HST}.
+Draw $a\to k$ for strict envy. If every vertex has incoming
+arcs there is a directed cycle; give each cycle member the next
+bundle, improving all members strictly. This preserves EF1 since
+the bundle family is unchanged and no own value falls. Between
+insertions a fixed agent can strictly improve at most $n-1$ times
+among those bundles, so only polynomially many rotations are
+needed. When a vertex has no incoming arc, give it an unassigned
+good. Others can delete that good in their comparison, and the
+recipient's value cannot fall. Repeat until all goods are assigned.
+Both stages use polynomially many bundle tests and graph operations.
+\end{proof}
+
+\begin{lemma}\label{pair}
+Fix distinct $i,j$, all other rows, $x\ne0$ and $y\ne x$ for $i$.
+Choose any $g$ with $x_g>0$. Give $j$ the report $w e_g$,
+where $e_g$ is the unit vector and $w>0$. There are allocations
+$B,A$ independent of $w$ such that $B$ is the $\rr(j,i)$ outcome
+at $y$, $A$ is EF1 at $x$, and
+\[
+                 x(A_i)\ \ge\ x(B_i)+x_g .
+\]
+\end{lemma}
+
+\begin{proof}
+Compute $B$ using $w=1$. Since $j$ goes first she takes $g$;
+all her subsequent choices are ties. Thus $B$ is unchanged for
+every positive $w$. Switch row $i$ to $x$ and move $g$ from $j$
+to $i$. Row $j$ passes even if $j$ gets nothing, since deleting
+$g$ eliminates all value to her. For $a\notin\{i,j\}$ the comparison
+to $j$ has only become easier. For the comparison to $i$, deleting
+$g$ leaves $B_i$, which $a$ did not envy because $i$ went last.
+All remaining comparisons in those rows are unchanged.
+This is the single-good transfer used in the proof of
+\cite[Theorem 5.15]{HST}. Apply Lemma~\ref{repair} at $w=1$.
+The resulting $A$ has the claimed bound and remains EF1 for
+every positive rescaling of row $j$.
+\end{proof}
+
+\section{Exact degree}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Fix the data of Lemma~\ref{pair}. Choose $\ell$ with
+$x_\ell\ne y_\ell$, not necessarily $g$. Set
+\[
+ \theta=\tfrac12\big(h(x_\ell)+h(y_\ell)\big),\qquad
+ b=\begin{cases}0&x_\ell<y_\ell,\\1&x_\ell>y_\ell.\end{cases}
+\]
+Since $h$ is strictly increasing into $[0,1)$, this threshold
+accepts $x$ and rejects $y$. Encode $A,i,\ell,b$ by
+\eqref{code}. Let $H$ be the floor of the largest entry among
+$x,y$ and all fixed rows other than $j$. Use the single report
+\[
+             r_j=w e_g,\qquad w=(H+1)R+c+\theta .
+\]
+It gives the unique maximum under both reports of $i$, with exactly
+the desired residue and fractional part. There is no circularity:
+$A$ was computed before $w$ and is valid at this scale. The same
+signal therefore gives $A$ at truth and $B$ after the deviation.
+The loss is at least $x_g>0$. With rational data, this report is
+rational with polynomial bit length and is constructible in
+polynomial time.
+
+If $|K|\le n-2$, choose any unknown $j$, fixing any additional
+unknown rows arbitrarily. The constructed completion disproves
+safety. For $x=0$ or $y=x$ there is no profit. This proves the
+lower bound, including deviations that change only scale or ties.
+
+For equality, use the loss construction with $x=2e_g$ and
+$y=e_g$. At the resulting fixed reports of all other agents,
+$i$ gets $g$ at $2e_g$ but not at $e_g$, by strict loss and the
+single-good support. Now take $e_g$ as the true type. Reporting
+$2e_g$ is strictly profitable and safe given those $n-1$ reports,
+since there is only one completion.
+\end{proof}
+
+For instance, with two agents and two goods, let $i=0$, $j=1$,
+$x=(1,1)$, $y=(2,1)$, and $g=\ell=0$. Round robin $\rr(j,i)$ gives $i$ only
+good 1. After the transfer both goods can go to $i$ under EF1.
+Here $R=32$, $c=0$, $\theta=7/12$, and $w=96+7/12$ works.
+This proposal cannot be obtained by just permuting a repeated
+round-robin order.
+
+\paragraph{Scope and verification.}
+The construction exploits the universal quantifier in safety,
+not a probability of encountering the chosen completion. We make
+no claim for capped or normalized domains.
+The companion Lean 4 file proves local implications for the
+transfer and trimming updates on natural-valued utility tables,
+integer code lifting, midpoint separation for integer coordinates,
+and the safety contradiction given a realized loss bound.
+Rational row comparisons can be scaled to integers; the threshold
+uses the unscaled coordinates. The Python checks exercise exact
+finite instances, including nonintegral signals. The general
+allocation construction, termination, complete encoding argument,
+degree theorem and complexity analysis are paper proofs, not a
+full formalization. AI assistance was used in developing the
+argument, drafting and checking this independent preprint.
+No priority or peer-review claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{HST}
+E. Hartman, E. Segal-Halevi and B. Tao.
+It's Not All Black and White: Degree of Truthfulness for
+Risk-Avoiding Agents. ACM EC, 2025.
+Extended version, arXiv:2502.18805v3, 2026.\\
+\texttt{https://arxiv.org/pdf/2502.18805v3}.
+\bibitem{L}
+R. Lipton, E. Markakis, E. Mossel and A. Saberi.
+On Approximately Fair Allocations of Indivisible Goods.
+ACM EC, 2004.
+\end{thebibliography}
+\end{document}

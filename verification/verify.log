@@ -1,0 +1,10 @@
+counts: witnesses, trimming steps, self trims, completion rotations
+binary 2 4 (480, 0, 0, 0)
+binary 2 6 (12096, 0, 0, 0)
+binary 3 3 (672, 0, 0, 0)
+binary 3 4 (7680, 0, 0, 0)
+binary 4 2 (192, 0, 0, 0)
+seeded rational (1200, 349, 275, 106)
+reverse singleton gains: 50
+two-good example: truth 2, deviation 1
+fallback checks passed

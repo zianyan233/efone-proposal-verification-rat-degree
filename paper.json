@@ -1,0 +1,19 @@
+{
+  "title": "Polynomial-Time EF1 Allocation with RAT-Degree n-1: Verifying a Proposal Instead of Optimizing",
+  "status": "preprint",
+  "date": "2026-12-28",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean proves local row implications for the transfer and trimming rotation on natural utility tables, integer code lifting, integer-coordinate midpoint separation and a conditional safety contradiction. Python checks 21120 binary witnesses, 1200 seeded rational witnesses, 50 reverse gains, the paper example and fallbacks with exact arithmetic. The full mechanism, allocation repair and termination, general signal construction, exact degree and complexity rely on the paper proof.",
+  "problemSources": [
+    {
+      "label": "Eden Hartman, Erel Segal-Halevi and Biaoshuai Tao, ACM EC 2025, extended version arXiv:2502.18805v3, Open Question 5.1, page 10",
+      "url": "https://arxiv.org/pdf/2502.18805v3"
+    }
+  ]
+}
