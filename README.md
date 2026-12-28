@@ -1,5 +1,7 @@
 # Polynomial-Time EF1 Allocation with RAT-Degree n-1: Verifying a Proposal Instead of Optimizing
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25707273)
+
 **Independent AI-assisted preprint · 2026-12-28** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [PDF](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 A deterministic polynomial-time EF1 rule has RAT-degree exactly n-1 for at least two agents and one or more goods with unbounded nonnegative additive reports. It checks a coded proposal or falls back to round robin. Rational inputs have polynomial bit complexity. The real model uses floor. The rule is not scale invariant.
